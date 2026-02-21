@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Calculadora Shopee 2026 - Consultoria Pro</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+:root {
+    --primary-color: #FF5722; 
+    --profit-color: #69F0AE; 
+    --analysis-color: #4FC3F7; 
+    --fixed-profit-color: #FFD740;
+    --loss-color: #F44336;
+    --background-dark: #0A0A0A;
+    --card-dark: #1A1A1A;
+    --border-soft: #333;
+}
+
+body {
+    background-color: var(--background-dark);
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    margin: 0; padding: 10px;
+    display: flex; flex-direction: column; align-items: center;
+}
+
+.tables-container {
+    display: flex; gap: 15px; width: 100%; max-width: 1100px; margin-bottom: 20px; flex-wrap: wrap;
+}
+
+.info-table {
+    flex: 1; min-width: 280px; background: var(--card-dark); border: 1px solid var(--border-soft);
+    border-radius: 12px; overflow: hidden;
+}
+
+.table-wrapper { overflow-x: auto; }
+
+.info-table h3 {
+    background: #222; margin: 0; padding: 12px; font-size: 0.85rem; text-align: center; color: var(--primary-color);
+}
+
+table { width: 100%; border-collapse: collapse; font-size: 0.75rem; }
+th, td { padding: 10px; border-bottom: 1px solid #333; text-align: center; }
+th { background: #111; color: #aaa; }
+
+.card-main {
+    background-color: var(--card-dark);
+    padding: 1.5rem; border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5); 
+    border: 1px solid var(--border-soft);
+    width: 100%; max-width: 850px;
+    box-sizing: border-box; margin-bottom: 2rem;
+}
+
+h1 { color: var(--primary-color); text-align: center; font-size: 1.6rem; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px; }
+h2 { font-size: 0.95rem; color: #fff; border-left: 4px solid var(--primary-color); padding-left: 10px; margin-bottom: 15px; margin-top: 25px; }
+
+.input-row { display: flex; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+.input-group { flex: 1; min-width: 140px; }
+
+label { display: block; font-size: 0.75rem; margin-bottom: 5px; color: #bbb; }
+input, select {
+    width: 100%; padding: 12px; border-radius: 8px;
+    border: 1px solid var(--border-soft); background: #222; color: #fff;
+    box-sizing: border-box; font-size: 1rem; transition: border 0.3s;
+}
+
+input:focus { border-color: var(--primary-color); outline: none; }
+
+.btn-calcular {
+    width: 100%; padding: 18px; border: none; border-radius: 10px;
+    background: linear-gradient(135deg, #FF5722 0%, #FF8A65 100%);
+    color: white; font-weight: 700; cursor: pointer; font-size: 1.1rem; 
+    margin-top: 25px; text-transform: uppercase; letter-spacing: 1px;
+    box-shadow: 0 4px 15px rgba(255, 87, 34, 0.3);
+    transition: all 0.3s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.btn-calcular:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255, 87, 34, 0.4); filter: brightness(1.1); }
+.btn-calcular:active { transform: translateY(1px); box-shadow: 0 2px 10px rgba(255, 87, 34, 0.2); }
+
+.results-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px; width: 100%; max-width: 1150px;
+}
+
+.resultado-card {
+    background: var(--card-dark); border: 1px solid var(--border-soft);
+    padding: 1.5rem; border-radius: 12px; display: flex; flex-direction: column;
+}
+
+.card-venda { border-top: 5px solid var(--primary-color); }
+.card-markup { border-top: 5px solid var(--profit-color); }
+.card-fixo { border-top: 5px solid var(--fixed-profit-color); }
+.card-praticado { border-top: 5px solid var(--analysis-color); }
+
+.preco-destaque {
+    font-size: 2rem; font-weight: bold; text-align: center;
+    padding: 12px; background: #000; border-radius: 8px; margin: 10px 0;
+}
+
+.badge-faixa {
+    background: #333; color: #fff; padding: 4px 10px; border-radius: 4px; 
+    font-size: 0.7rem; font-weight: bold; margin-bottom: 10px; display: inline-block; align-self: center;
+}
+
+.info-linha { display: flex; justify-content: space-between; font-size: 0.85rem; margin: 4px 0; }
+.lucro-liquido-box {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 1.1rem; font-weight: bold; padding-top: 10px; border-top: 1px solid #444; margin-top: 10px;
+}
+
+.estimativa-box {
+    background: #111; border-radius: 8px; padding: 12px; margin-top: 15px; border: 1px dashed #444;
+}
+.estimativa-titulo { 
+    font-size: 0.85rem; color: #fff; font-weight: 600; text-align: center; 
+    margin-bottom: 10px; border-bottom: 1px solid #333; padding-bottom: 5px;
+}
+.projecao-item { display: flex; justify-content: space-between; font-size: 0.85rem; margin: 6px 0; }
+.destaque-lucro { font-size: 1.05rem; font-weight: bold; margin-top: 8px; border-top: 1px solid #222; padding-top: 5px;}
+
+@media (max-width: 600px) {
+    .results-grid { grid-template-columns: 1fr; }
+    .input-group { min-width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<h1>Calculadora Shopee 2026 📈</h1>
+
+<div class="tables-container">
+    <div class="info-table">
+        <h3>Regras de Comissão e Taxas (2026)</h3>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr><th>Venda</th><th>Comissão</th><th>Taxa Fixa</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Até R$ 79,99</td><td>20%</td><td>R$ 4,00</td></tr>
+                    <tr><td>R$ 80 a 99,99</td><td>14%</td><td>R$ 16,00</td></tr>
+                    <tr><td>R$ 100 a 199,99</td><td>14%</td><td>R$ 20,00</td></tr>
+                    <tr><td>R$ 200+</td><td>14%</td><td>R$ 26,00</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="info-table">
+        <h3>Estratégia de ROAS</h3>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr><th>Nível</th><th>ROAS</th><th>Foco</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Agressivo</td><td>3 - 7</td><td>Volume</td></tr>
+                    <tr><td>Intermediário</td><td>7 - 10</td><td>Escala</td></tr>
+                    <tr><td>Estável</td><td>10 - 15</td><td>Equilíbrio</td></tr>
+                    <tr><td>Rentável</td><td>15.1+</td><td>Lucro</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="card-main">
+    <h2>1. Dados do Produto e Custos</h2>
+    <div class="input-row">
+        <div class="input-group" style="flex: 2;">
+            <label>Nome do Produto</label>
+            <input id="nome" type="text" placeholder="Ex: Produto X">
+        </div>
+    </div>
+    <div class="input-row">
+        <div class="input-group">
+            <label>Custo Fornecedor (R$)</label>
+            <input id="custo" type="text" inputmode="decimal" placeholder="25,00">
+        </div>
+        <div class="input-group">
+            <label>Embalagem/Outros (R$)</label>
+            <input id="outros" type="text" inputmode="decimal" placeholder="1,50">
+        </div>
+        <div class="input-group">
+            <label>Imposto NF (%)</label>
+            <input id="imposto" type="text" inputmode="decimal" placeholder="6">
+        </div>
+    </div>
+
+    <h2>2. Metas de Lucro Desejado</h2>
+    <div class="input-row">
+        <div class="input-group">
+            <label>Margem / Venda (%)</label>
+            <input id="margemVenda" type="text" inputmode="decimal" placeholder="Ex: 20">
+        </div>
+        <div class="input-group">
+            <label>Markup / Custo (%)</label>
+            <input id="margemMarkup" type="text" inputmode="decimal" placeholder="Ex: 50">
+        </div>
+        <div class="input-group">
+            <label>Lucro Fixo (R$)</label>
+            <input id="lucroFixo" type="text" inputmode="decimal" placeholder="Ex: 10,00">
+        </div>
+    </div>
+
+    <h2>3. Configuração de Ads</h2>
+    <div class="input-row">
+        <div class="input-group">
+            <label>Usa Ads (CPA)?</label>
+            <select id="usaAds">
+                <option value="nao">Não</option>
+                <option value="sim">Sim</option>
+            </select>
+        </div>
+        <div class="input-group" style="display: none;" id="divRoas">
+            <label>ROAS Alvo</label>
+            <input id="roas" type="text" inputmode="decimal" placeholder="10">
+        </div>
+    </div>
+
+    <h2>4. Preço Praticado e Expectativa Mensal</h2>
+    <div class="input-row">
+        <div class="input-group">
+            <label>Seu Preço Atual (R$)</label>
+            <input id="precoAtual" type="text" inputmode="decimal" placeholder="Ex: 79,90">
+        </div>
+        <div class="input-group">
+            <label>Vendas p/ Mês (Meta)</label>
+            <input id="vendasMes" type="number" inputmode="numeric" placeholder="Ex: 100">
+        </div>
+    </div>
+
+    <button id="btn-calcular" class="btn-calcular">Calcular Preços e Projeções 🚀</button>
+</div>
+
+<div class="results-grid" id="containerResultados"></div>
+
+<script>
+// Aguarda o carregamento do DOM para evitar erros no iPhone
+document.addEventListener('DOMContentLoaded', function() {
+    
+    const selectAds = document.getElementById('usaAds');
+    const divRoas = document.getElementById('divRoas');
+    const btnCalcular = document.getElementById('btn-calcular');
+
+    selectAds.addEventListener('change', function() {
+        divRoas.style.display = this.value === 'sim' ? 'block' : 'none';
+    });
+
+    btnCalcular.addEventListener('click', function() {
+        gerarCalculos();
+    });
+
+    function _parse(val) {
+        if (!val) return 0;
+        // Limpeza robusta para navegadores mobile
+        let cleanVal = val.toString()
+            .replace('R$', '')
+            .replace('%', '')
+            .replace(/\s/g, '')
+            .replace(',', '.')
+            .trim();
+        let num = parseFloat(cleanVal);
+        return isNaN(num) ? 0 : num;
+    }
+
+    function _format(val) {
+        return val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function getTaxas(precoEstimado) {
+        if (precoEstimado < 80) return { comissao: 20, fixa: 4, faixa: "ATÉ R$ 79,99" };
+        if (precoEstimado < 100) return { comissao: 14, fixa: 16, faixa: "R$ 80,00 A R$ 99,99" };
+        if (precoEstimado < 200) return { comissao: 14, fixa: 20, faixa: "R$ 100,00 A R$ 199,99" };
+        return { comissao: 14, fixa: 26, faixa: "ACIMA DE R$ 200,00" };
+    }
+
+    function gerarCalculos() {
+        const custoProd = _parse(document.getElementById('custo').value);
+        const outros = _parse(document.getElementById('outros').value);
+        const imposto = _parse(document.getElementById('imposto').value);
+        
+        const mValVenda = document.getElementById('margemVenda').value;
+        const mVenda = mValVenda !== "" ? _parse(mValVenda) : null;
+        
+        const mValMarkup = document.getElementById('margemMarkup').value;
+        const mMarkup = mValMarkup !== "" ? _parse(mValMarkup) : null;
+        
+        const mValFixo = document.getElementById('lucroFixo').value;
+        const mFixo = mValFixo !== "" ? _parse(mValFixo) : null;
+        
+        const pAtual = _parse(document.getElementById('precoAtual').value);
+        const vMes = _parse(document.getElementById('vendasMes').value);
+        
+        const usaAds = document.getElementById('usaAds').value === 'sim';
+        const roasAlvo = _parse(document.getElementById('roas').value) || 10;
+        const cpaPct = usaAds ? (100 / roasAlvo) : 0;
+
+        const container = document.getElementById('containerResultados');
+        container.innerHTML = ""; 
+
+        if (mValVenda !== "") {
+            let res = calcularLogicaDinamica(custoProd, outros, imposto, mVenda, cpaPct, "VENDA");
+            renderizarCard(res, "META POR MARGEM / VENDA", "card-venda", "#FF5722", vMes);
+        }
+
+        if (mValMarkup !== "") {
+            let res = calcularLogicaDinamica(custoProd, outros, imposto, mMarkup, cpaPct, "MARKUP");
+            renderizarCard(res, "META POR MARKUP / CUSTO", "card-markup", "#69F0AE", vMes);
+        }
+
+        if (mValFixo !== "") {
+            let res = calcularLogicaDinamica(custoProd, outros, imposto, mFixo, cpaPct, "FIXO");
+            renderizarCard(res, "META POR LUCRO FIXO", "card-fixo", "#FFD740", vMes);
+        }
+
+        if (pAtual > 0.1) {
+            let taxas = getTaxas(pAtual);
+            let res = {
+                preco: pAtual, taxas, custoProd, outros, imposto, cpaPct,
+                tipo: "PRATICADO", valorMargem: 0 
+            };
+            renderizarCard(res, "ANÁLISE DE PREÇO ATUAL", "card-praticado", "#4FC3F7", vMes);
+        }
+        
+        // Scroll suave compatível com iOS
+        window.scrollTo({ top: container.offsetTop - 20, behavior: 'smooth' });
+    }
+
+    function calcularLogicaDinamica(custoProd, outros, imposto, valorMargem, cpaPct, tipo) {
+        let taxas = getTaxas(0);
+        let precoFinal = 0;
+        let custoBaseTotal = custoProd + outros;
+
+        for (let i = 0; i < 5; i++) {
+            let taxaVarTotal = taxas.comissao + imposto + cpaPct;
+            
+            if (tipo === "VENDA") {
+                let divisorVenda = (1 - (taxaVarTotal + valorMargem) / 100);
+                if (divisorVenda <= 0) divisorVenda = 0.01; 
+                precoFinal = (custoBaseTotal + taxas.fixa) / divisorVenda;
+            } else if (tipo === "MARKUP") {
+                let divisor = (1 - taxaVarTotal / 100);
+                if (divisor <= 0) divisor = 0.01;
+                let lucroR = custoProd * (valorMargem / 100);
+                precoFinal = (custoBaseTotal + taxas.fixa + lucroR) / divisor;
+            } else if (tipo === "FIXO") {
+                let divisor = (1 - taxaVarTotal / 100);
+                if (divisor <= 0) divisor = 0.01;
+                precoFinal = (custoBaseTotal + taxas.fixa + valorMargem) / divisor;
+            }
+
+            let novasTaxas = getTaxas(precoFinal);
+            if (Math.abs(novasTaxas.fixa - taxas.fixa) < 0.1) break;
+            taxas = novasTaxas;
+        }
+        return { preco: precoFinal, taxas, custoProd, outros, imposto, cpaPct, tipo, valorMargem };
+    }
+
+    function renderizarCard(res, label, cssClass, color, vMes) {
+        const container = document.getElementById('containerResultados');
+        const comissR = res.preco * (res.taxas.comissao / 100);
+        const impR = res.preco * (res.imposto / 100);
+        const adsR = res.preco * (res.cpaPct / 100);
+        
+        let lucroR;
+        if (res.tipo === "PRATICADO") {
+            lucroR = res.preco - (res.custoProd + res.outros + res.taxas.fixa + comissR + impR + adsR);
+        } else if (res.tipo === "VENDA") {
+            lucroR = res.preco * (res.valorMargem / 100);
+        } else if (res.tipo === "MARKUP") {
+            lucroR = res.custoProd * (res.valorMargem / 100);
+        } else {
+            lucroR = res.valorMargem;
+        }
+
+        const lucroCor = lucroR < 0 ? 'var(--loss-color)' : color;
+        const margemReal = (lucroR / res.preco) * 100;
+
+        let html = `
+            <div class="resultado-card ${cssClass}">
+                <div style="font-weight: bold; font-size: 0.8rem; color: ${color}; margin-bottom:5px; text-align:center; text-transform: uppercase;">${label}</div>
+                <span class="badge-faixa">${res.taxas.faixa}</span>
+                <div class="preco-destaque" style="color: ${lucroCor}">${_format(res.preco)}</div>
+                
+                <div class="info-linha"><span>Custo Produto:</span> <span>${_format(res.custoProd)}</span></div>
+                <div class="info-linha"><span>Embalagem/Outros:</span> <span>${_format(res.outros)}</span></div>
+                <div class="info-linha"><span>Taxa Fixa Shopee:</span> <span>${_format(res.taxas.fixa)}</span></div>
+                <div class="info-linha"><span>Comissão (${res.taxas.comissao}%):</span> <span>${_format(comissR)}</span></div>
+                <div class="info-linha"><span>Imposto NF (${res.imposto}%):</span> <span>${_format(impR)}</span></div>
+                
+                ${res.cpaPct > 0 ? `<div class="info-linha" style="color: var(--analysis-color);"><span>CPA (${res.cpaPct.toFixed(1)}%):</span> <span>${_format(adsR)}</span></div>` : ''}
+
+                <div class="lucro-liquido-box" style="color: ${lucroCor};">
+                    <span>LUCRO POR UNIDADE:</span>
+                    <span>${_format(lucroR)}</span>
+                </div>
+                <div style="text-align:right; font-size: 0.75rem; color: #888; margin-top:5px;">Margem Real: ${margemReal.toFixed(2)}%</div>
+        `;
+
+        if (vMes > 0) {
+            const faturamentoBruto = res.preco * vMes;
+            const investimentoAdsMensal = adsR * vMes;
+            const lucroMensal = lucroR * vMes;
+            const investimentoDiario = investimentoAdsMensal / 30;
+            const vendasDiarias = vMes / 30;
+            const lucroDiario = lucroMensal / 30;
+            const corLucroMensal = lucroMensal < 0 ? 'var(--loss-color)' : 'var(--profit-color)';
+
+            html += `
+                <div class="estimativa-box">
+                    <div class="estimativa-titulo">PROJEÇÃO MENSAL (Meta ${vMes})</div>
+                    <div class="projecao-item"><span>Faturamento Bruto:</span> <span style="color: var(--primary-color); font-weight:bold;">${_format(faturamentoBruto)}</span></div>
+                    
+                    ${investimentoAdsMensal > 0 ? `
+                    <div class="projecao-item"><span>Investimento em Ads:</span> <span style="color: var(--analysis-color);">${_format(investimentoAdsMensal)}</span></div>
+                    ` : ''}
+                    
+                    <div class="projecao-item destaque-lucro">
+                        <span>LUCRO MENSAL:</span> 
+                        <span style="color:${corLucroMensal};">${_format(lucroMensal)}</span>
+                    </div>
+
+                    <div class="estimativa-titulo" style="margin-top:15px; border-top:1px solid #333; padding-top:10px;">METAS DIÁRIAS</div>
+                    
+                    ${investimentoDiario > 0 ? `
+                    <div class="projecao-item"><span>Investimento Diário:</span> <span style="color: #fff; font-weight:bold;">${_format(investimentoDiario)}</span></div>
+                    ` : ''}
+                    
+                    <div class="projecao-item"><span>Vendas Diárias (Meta):</span> <span style="color: #fff; font-weight:bold;">${vendasDiarias.toFixed(1)}</span></div>
+                    
+                    <div class="projecao-item"><span>Lucro Diário Estimado:</span> <span style="color:${corLucroMensal}; font-weight:bold;">${_format(lucroDiario)}</span></div>
+                </div>
+            `;
+        }
+
+        html += `</div>`;
+        container.insertAdjacentHTML('beforeend', html);
+    }
+});
+</script>
+
+</body>
+</html>
